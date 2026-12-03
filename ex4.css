@@ -7,7 +7,7 @@ body {
 
 
 header {
-    background-color: #20120c ;
+    background-color: #20120c;
     text-align: center;
     padding: 40px;
 }
@@ -109,4 +109,367 @@ footer {
     background-color: #201b0c;
     text-align: center;
     padding: 20px;
+}
+
+/* =========================================
+   Page "Le trajet"
+   ========================================= */
+
+/* En-tête avec photo */
+.hero {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(32, 18, 12, 0.35), rgba(32, 18, 12, 0.95)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Chongqing_Night_Yuzhong.jpg?width=1920") center / cover no-repeat;
+}
+
+.hero h1 {
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.7);
+}
+
+/* Carte d'embarquement */
+.billet {
+    display: flex;
+    max-width: 750px;
+    margin: 30px auto;
+    background-color: #fffec4;
+    color: #20120c;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    transform: rotate(-1deg);
+    transition: 0.3s;
+}
+
+.billet:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.billet-gauche {
+    flex: 1;
+    padding: 25px 30px;
+}
+
+.billet-droite {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 140px;
+    padding: 20px;
+    background-color: #ff8c42;
+    border-left: 3px dashed #20120c;
+}
+
+.villes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.code {
+    display: block;
+    font-size: 44px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.nom {
+    font-size: 15px;
+}
+
+.avion {
+    flex: 1;
+    position: relative;
+    text-align: center;
+}
+
+.ligne {
+    display: block;
+    border-top: 3px dotted #58391b;
+}
+
+.avion::after {
+    content: "✈";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    background-color: #fffec4;
+    padding: 0 6px;
+}
+
+.escale {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #58391b;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #c9b98a;
+}
+
+.details div {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #58391b;
+}
+
+.porte {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.codebarre {
+    width: 90px;
+    height: 45px;
+    margin-top: 10px;
+    background: repeating-linear-gradient(90deg,
+            #20120c 0 2px, transparent 2px 4px,
+            #20120c 4px 7px, transparent 7px 9px);
+}
+
+/* Étapes avec photo */
+.etape-photo {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 60px auto;
+    text-align: left;
+}
+
+.etape-photo.inverse {
+    flex-direction: row-reverse;
+}
+
+.etape-photo img {
+    width: 50%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: solid black 3px;
+    box-shadow: 12px 12px 0 #58391b;
+    transition: 0.3s;
+}
+
+.etape-photo.inverse img {
+    box-shadow: -12px 12px 0 #58391b;
+}
+
+.etape-photo img:hover {
+    transform: translateY(-6px);
+}
+
+.etape-texte {
+    flex: 1;
+}
+
+.etape-texte p {
+    margin: 0;
+}
+
+.numero {
+    font-size: 60px;
+    font-weight: bold;
+    color: #ff8c42;
+    opacity: 0.6;
+}
+
+.etape-texte h3 {
+    color: #fffec4;
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+/* Bandeau photo (effet parallaxe) */
+.bandeau {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(32, 18, 12, 0.4), rgba(32, 18, 12, 0.4)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Chongqing_Skyline_At_Night_(cropped).png?width=1920") center / cover fixed;
+}
+
+.bandeau p {
+    font-size: 34px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fffec4;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* Galerie */
+.galerie {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 220px 220px;
+    gap: 15px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.galerie figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    border: solid black 3px;
+}
+
+.galerie .grande {
+    grid-row: span 2;
+}
+
+.galerie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+
+.galerie figure:hover img {
+    transform: scale(1.08);
+}
+
+.galerie figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 30px 15px 12px;
+    text-align: left;
+    font-size: 15px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+/* Valise */
+.valise {
+    max-width: 550px;
+    margin: 30px auto 0;
+    padding: 25px 35px;
+    list-style: none;
+    text-align: left;
+    background-color: #58391b;
+    border-radius: 10px;
+    border-top: 8px solid #ff8c42;
+}
+
+.valise li {
+    padding: 12px 0 12px 35px;
+    position: relative;
+    border-bottom: 1px dashed #8a6a42;
+}
+
+.valise li:last-child {
+    border-bottom: none;
+}
+
+.valise li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fffec4;
+    border-radius: 4px;
+}
+
+.valise li:hover::before {
+    background-color: #ff8c42;
+}
+
+.credits {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* Petits écrans */
+@media (max-width: 700px) {
+    header h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 30px 20px;
+    }
+
+    .carte1 {
+        flex-wrap: wrap;
+    }
+
+    .Ville {
+        width: 100%;
+    }
+
+    .billet {
+        flex-direction: column;
+        transform: none;
+    }
+
+    .billet-droite {
+        width: auto;
+        flex-direction: row;
+        border-left: none;
+        border-top: 3px dashed #20120c;
+    }
+
+    .code {
+        font-size: 30px;
+    }
+
+    .etape-photo,
+    .etape-photo.inverse {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .etape-photo img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .bandeau {
+        background-attachment: scroll;
+    }
+
+    .bandeau p {
+        font-size: 22px;
+    }
+
+    .galerie {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: 200px;
+    }
+
+    .galerie .grande {
+        grid-row: auto;
+    }
 }
